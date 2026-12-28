@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426"><meta name="description" content="Crypto Kyoobi منصة عربية لتحليل العملات الرقمية والأسعار والأخبار والتوصيات التعليمية.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>Crypto Kyoobi | منصة تحليل العملات الرقمية</title>
+<style>
+:root{--bg:#061120;--panel:#0d1c30;--line:#263b56;--gold:#f4bd45;--muted:#a9bad0;--green:#22c879;--red:#ff6472}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#102743,var(--bg) 48%);color:#f4f7fc;font-family:Tahoma,Arial,sans-serif;line-height:1.65}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.logo{font-size:clamp(20px,4vw,30px);font-weight:900;color:var(--gold)}.logo small{display:block;font-size:12px;color:#d5deea;font-weight:400}
+button,.btn{background:var(--gold);color:#111827;border:0;padding:11px 16px;border-radius:12px;font-weight:bold;cursor:pointer}
+nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:#d8e3f1;text-decoration:none;font-size:14px}
+.ticker{display:flex;gap:20px;overflow:auto;padding:12px 5%;background:#09182a;border-bottom:1px solid var(--line);white-space:nowrap}
+.ticker span{color:var(--muted)}.ticker b{color:#fff}.up{color:var(--green)!important}
+.hero{margin:22px 5%;padding:30px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(110deg,#102943,#081426);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.hero h1{color:var(--gold);font-size:clamp(24px,5vw,40px);margin:0 0 8px}.hero p{color:#d3deeb;margin:0}.coin-art{font-size:65px;filter:drop-shadow(0 0 20px #e8ac30)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:22px 5%}
+.card{background:linear-gradient(145deg,#102239,#0a1728);border:1px solid var(--line);border-radius:18px;padding:18px}
+h2{font-size:20px;color:var(--gold);margin:0 0 14px}.price{font-size:27px;font-weight:bold;direction:ltr;text-align:right}.muted{color:var(--muted);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #21354b;padding:10px 0}.row:last-child{border:0}
+.tag{border-radius:8px;background:#143b30;color:#70e7ae;padding:3px 9px;font-size:12px}
+.news{padding:12px 0;border-bottom:1px solid var(--line)}.news:last-child{border:0}
+.chart{height:135px;display:flex;align-items:end;gap:5px;padding:12px;background:#071321;border-radius:12px}.bar{flex:1;background:linear-gradient(#20c982,#137b58);border-radius:4px 4px 0 0}
+.notice{border:1px solid #7d642c;background:#241e12;color:#f4d891;border-radius:12px;padding:12px;font-size:13px}
+footer{text-align:center;color:var(--muted);padding:28px 5%;border-top:1px solid var(--line);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="logo">CRYPTO KYOOBI<small>منصتك الذكية لتحليل العملات الرقمية</small></div><nav><a href="#prices">الأسعار</a><a href="#analysis">التحليل</a><a href="#signals">التوصيات</a><a href="#news">الأخبار</a></nav><button id="install" hidden>تثبيت التطبيق</button></header>
+<div class="ticker"><div>Bitcoin BTC <b id="btcTicker">جارٍ التحميل…</b></div><div>Ethereum ETH <b id="ethTicker">جارٍ التحميل…</b></div><div>Solana SOL <b id="solTicker">جارٍ التحميل…</b></div><span id="updated">الأسعار من CoinGecko</span></div>
+<section class="hero"><div><h1>افهم السوق… تابع الفرص… وأدر مخاطرك بذكاء</h1><p>تحليل يومي • بيانات أسعار • أخبار وتوعية مالية</p><p style="margin-top:18px"><a class="btn" href="#analysis">اكتشف السوق اليوم</a></p></div><div class="coin-art">₿　◆</div></section>
+<section class="grid" id="prices"><article class="card"><h2>أسعار العملات</h2><div class="row"><span>🟠 البيتكوين BTC</span><b class="price" id="btc">$—</b></div><div class="row"><span>🔷 الإيثيريوم ETH</span><b class="price" id="eth">$—</b></div><div class="row"><span>🟣 سولانا SOL</span><b class="price" id="sol">$—</b></div><p class="muted" id="priceNote">يتم جلب الأسعار من واجهة CoinGecko العامة وقد يتأخر التحديث أو يتعذر حسب حدود الخدمة.</p></article>
+<article class="card" id="analysis"><h2>لمحة عن السوق</h2><p>راقب حركة السعر وحجم التداول قبل اتخاذ أي قرار. لا تعتمد على مؤشر واحد أو حركة قصيرة المدى.</p><div class="chart" aria-label="رسم زخرفي توضيحي"><div class="bar" style="height:35%"></div><div class="bar" style="height:48%"></div><div class="bar" style="height:40%"></div><div class="bar" style="height:62%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:78%"></div><div class="bar" style="height:68%"></div><div class="bar" style="height:92%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:100%"></div></div><p class="muted">هذا الرسم توضيحي وليس مخططاً حياً. يمكن ربط مخطط TradingView في مرحلة التطوير التالية.</p></article>
+<article class="card" id="signals"><h2>التوصيات الصباحية</h2><div class="notice">نموذج تعليمي فقط — لا توجد حالياً توصية تداول حقيقية أو إشارة دخول مؤكدة.</div><div class="row"><b>BTC / USD</b><span class="tag">انتظر تأكيد الاتجاه</span></div><div class="row"><b>ETH / USD</b><span class="tag">راقب مستويات الدعم</span></div><p class="muted">ينبغي أن تتضمن أي توصية منشورة تاريخها، مصدر البيانات، نقطة الدخول، وقف الخسارة، الأهداف، وحجم المخاطرة، مع توضيح أنها ليست ضماناً للربح.</p></article>
+<article class="card" id="news"><h2>أخبار الأسواق</h2><div class="news"><b>تابع قرارات البنوك المركزية والتضخم</b><p class="muted">الأخبار الاقتصادية قد تؤثر في تقلبات الأصول الرقمية.</p></div><div class="news"><b>راقب تحديثات شبكات العملات</b><p class="muted">التطورات التقنية والتنظيمية قد تؤثر على السوق.</p></div><p class="muted">هذه عناوين توعوية تجريبية وليست أخباراً مباشرة. يلزم ربط مصدر أخبار موثوق قبل الإطلاق العام.</p></article>
+<article class="card"><h2>تعلم وإدارة المخاطر</h2><div class="row">لا تخاطر بأموال لا تتحمل خسارتها</div><div class="row">استخدم وقف الخسارة وخطة واضحة</div><div class="row">تجنب الرافعة المالية العالية</div><div class="row">تحقق من المصادر قبل التداول</div></article>
+<article class="card"><h2>Crypto Kyoobi على هاتفك</h2><p>يمكن تثبيت الموقع كتطبيق PWA من المتصفح المتوافق بعد نشره عبر HTTPS.</p><button onclick="alert('بعد النشر افتح قائمة المتصفح واختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق.')">طريقة التثبيت</button></article></section>
+<footer>Crypto Kyoobi © 2026 — محتوى تعليمي وإخباري، وليس نصيحة استثمارية. العملات الرقمية عالية المخاطر.</footer>
+<script>
+async function loadPrices(){try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true');if(!r.ok)throw Error('API');const d=await r.json();function show(id,ticker,obj){let p=d[obj].usd,c=d[obj].usd_24h_change;document.getElementById(id).textContent='$'+p.toLocaleString('en-US',{maximumFractionDigits:2});document.getElementById(ticker).textContent=(c>=0?'▲ ':'▼ ')+c.toFixed(2)+'%';document.getElementById(ticker).className=c>=0?'up':''}show('btc','btcTicker','bitcoin');show('eth','ethTicker','ethereum');show('sol','solTicker','solana');document.getElementById('updated').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-MA')}catch(e){document.getElementById('priceNote').textContent='تعذر جلب الأسعار حالياً؛ تحقق من اتصال الإنترنت أو حدود API.'}}loadPrices();setInterval(loadPrices,60000);
+let promptEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;document.getElementById('install').hidden=false});document.getElementById('install').addEventListener('click',async()=>{if(promptEvent){promptEvent.prompt();promptEvent=null}else alert('استخدم قائمة المتصفح ثم اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.')});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
