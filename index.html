@@ -25,6 +25,12 @@ h2{font-size:20px;color:var(--gold);margin:0 0 14px}.price{font-size:27px;font-w
 .chart{height:135px;display:flex;align-items:end;gap:5px;padding:12px;background:#071321;border-radius:12px}.bar{flex:1;background:linear-gradient(#20c982,#137b58);border-radius:4px 4px 0 0}
 .notice{border:1px solid #7d642c;background:#241e12;color:#f4d891;border-radius:12px;padding:12px;font-size:13px}
 footer{text-align:center;color:var(--muted);padding:28px 5%;border-top:1px solid var(--line);font-size:13px}
+.chart-card{grid-column:1/-1}
+.live-chart{margin-top:18px;padding:14px;background:#071321;border:1px solid var(--line);border-radius:14px;min-width:0}
+.chart-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#f4f7fc}
+.timeframe{background:#102943;color:#f4f7fc;border:1px solid #38516e;border-radius:9px;padding:8px;font-family:inherit}
+.chart-meta{color:var(--muted);font-size:12px;margin:9px 0;direction:rtl}
+.live-chart canvas{display:block;width:100%;height:230px;background:#081727;border-radius:8px}
 </style>
 </head>
 <body>
@@ -32,7 +38,25 @@ footer{text-align:center;color:var(--muted);padding:28px 5%;border-top:1px solid
 <div class="ticker"><div>Bitcoin BTC <b id="btcTicker">بانتظار البيانات…</b></div><div>Ethereum ETH <b id="ethTicker">بانتظار البيانات…</b></div><div>Solana SOL <b id="solTicker">بانتظار البيانات…</b></div><span id="updated">بانتظار الاتصال بـ Binance...</span></div>
 <section class="hero"><div><h1>افهم السوق… تابع الفرص… وأدر مخاطرك بذكاء</h1><p>تحليل يومي • بيانات أسعار • أخبار وتوعية مالية</p><p style="margin-top:18px"><a class="btn" href="#analysis">اكتشف السوق اليوم</a></p></div><div class="coin-art">₿　◆</div></section>
 <section class="grid" id="prices"><article class="card"><h2>أسعار العملات</h2><div class="row"><span>🟠 البيتكوين BTC</span><b class="price" id="btc">$—</b></div><div class="row"><span>🔷 الإيثيريوم ETH</span><b class="price" id="eth">$—</b></div><div class="row"><span>🟣 سولانا SOL</span><b class="price" id="sol">$—</b></div><p class="muted" id="priceNote">يتم الاتصال ببث أسعار Binance الفوري لأزواج USDT. الأسعار تتغير مع حركة السوق وقد يتأثر الاتصال بتوفر الخدمة أو الشبكة.</p></article>
-<article class="card" id="analysis"><h2>لمحة عن السوق</h2><p>راقب حركة السعر وحجم التداول قبل اتخاذ أي قرار. لا تعتمد على مؤشر واحد أو حركة قصيرة المدى.</p><div class="chart" aria-label="رسم زخرفي توضيحي"><div class="bar" style="height:35%"></div><div class="bar" style="height:48%"></div><div class="bar" style="height:40%"></div><div class="bar" style="height:62%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:78%"></div><div class="bar" style="height:68%"></div><div class="bar" style="height:92%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:100%"></div></div><p class="muted">هذا الرسم توضيحي وليس مخططاً حياً. يمكن ربط مخطط TradingView في مرحلة التطوير التالية.</p></article>
+<article class="card chart-card" id="analysis">
+<h2>مخططات الأسعار الحقيقية</h2>
+<p class="muted">شموع سعرية من بيانات Binance الفورية والتاريخية. اختر الإطار الزمني لكل عملة.</p>
+<div class="live-chart">
+  <div class="chart-heading"><b>🟠 Bitcoin (BTC/USDT)</b><select class="timeframe" data-symbol="BTCUSDT" aria-label="الإطار الزمني للبيتكوين"><option value="15m">15 دقيقة</option><option value="1h" selected>ساعة</option><option value="4h">4 ساعات</option><option value="1d">يوم</option><option value="1w">أسبوع</option></select></div>
+  <div class="chart-meta" id="meta-BTCUSDT">جارٍ تحميل بيانات البيتكوين...</div><canvas id="chart-BTCUSDT" height="230" aria-label="مخطط البيتكوين"></canvas>
+</div>
+<div class="live-chart">
+  <div class="chart-heading"><b>🔷 Ethereum (ETH/USDT)</b><select class="timeframe" data-symbol="ETHUSDT" aria-label="الإطار الزمني للإيثيريوم"><option value="15m">15 دقيقة</option><option value="1h" selected>ساعة</option><option value="4h">4 ساعات</option><option value="1d">يوم</option><option value="1w">أسبوع</option></select></div>
+  <div class="chart-meta" id="meta-ETHUSDT">جارٍ تحميل بيانات الإيثيريوم...</div>
+  <canvas id="chart-ETHUSDT" height="230" aria-label="مخطط الإيثيريوم"></canvas>
+</div>
+<div class="live-chart">
+  <div class="chart-heading"><b>🟣 Solana (SOL/USDT)</b><select class="timeframe" data-symbol="SOLUSDT" aria-label="الإطار الزمني لسولانا"><option value="15m">15 دقيقة</option><option value="1h" selected>ساعة</option><option value="4h">4 ساعات</option><option value="1d">يوم</option><option value="1w">أسبوع</option></select></div>
+  <div class="chart-meta" id="meta-SOLUSDT">جارٍ تحميل بيانات سولانا...</div>
+  <canvas id="chart-SOLUSDT" height="230" aria-label="مخطط سولانا"></canvas>
+</div>
+<p class="muted">المخططات تعرض بيانات الشموع التاريخية من Binance، وليست توصيات شراء أو بيع. قد يتأخر التحديث أو يتعذر عند انقطاع الاتصال أو حظر واجهة البيانات.</p>
+</article>
 <article class="card" id="signals"><h2>التوصيات الصباحية</h2><div class="notice">نموذج تعليمي فقط — لا توجد حالياً توصية تداول حقيقية أو إشارة دخول مؤكدة.</div><div class="row"><b>BTC / USD</b><span class="tag">انتظر تأكيد الاتجاه</span></div><div class="row"><b>ETH / USD</b><span class="tag">راقب مستويات الدعم</span></div><p class="muted">ينبغي أن تتضمن أي توصية منشورة تاريخها، مصدر البيانات، نقطة الدخول، وقف الخسارة، الأهداف، وحجم المخاطرة، مع توضيح أنها ليست ضماناً للربح.</p></article>
 <article class="card" id="news"><h2>أخبار الأسواق</h2><div class="news"><b>تابع قرارات البنوك المركزية والتضخم</b><p class="muted">الأخبار الاقتصادية قد تؤثر في تقلبات الأصول الرقمية.</p></div><div class="news"><b>راقب تحديثات شبكات العملات</b><p class="muted">التطورات التقنية والتنظيمية قد تؤثر على السوق.</p></div><p class="muted">هذه عناوين توعوية تجريبية وليست أخباراً مباشرة. يلزم ربط مصدر أخبار موثوق قبل الإطلاق العام.</p></article>
 <article class="card"><h2>تعلم وإدارة المخاطر</h2><div class="row">لا تخاطر بأموال لا تتحمل خسارتها</div><div class="row">استخدم وقف الخسارة وخطة واضحة</div><div class="row">تجنب الرافعة المالية العالية</div><div class="row">تحقق من المصادر قبل التداول</div></article>
@@ -109,7 +133,119 @@ function scheduleReconnect() {
   reconnectTimer = setTimeout(connectBinance, 5000);
 }
 
+
 connectBinance();
+
+// مخططات الشموع التاريخية من Binance
+const chartSymbols = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT'];
+
+function drawCandles(canvas, candles) {
+  const rect = canvas.getBoundingClientRect();
+  const width = Math.max(300, rect.width);
+  const height = 230;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const values = candles.flatMap(c => [c.high, c.low]);
+  const max = Math.max(...values);
+  const min = Math.min(...values);
+  const range = max - min || 1;
+  const left = 12, right = 62, top = 12, bottom = 24;
+  const plotW = width - left - right;
+  const plotH = height - top - bottom;
+  const y = price => top + (max - price) / range * plotH;
+
+  ctx.font = '10px Arial';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#a9bad0';
+  ctx.strokeStyle = '#20364e';
+  ctx.lineWidth = 1;
+
+  for (let i = 0; i <= 4; i++) {
+    const yy = top + (plotH / 4) * i;
+    const val = max - (range / 4) * i;
+    ctx.beginPath(); ctx.moveTo(left, yy); ctx.lineTo(width-right, yy); ctx.stroke();
+    ctx.fillText(val.toLocaleString('en-US', {maximumFractionDigits: 4}), width-right+5, yy+3);
+  }
+
+  const step = plotW / candles.length;
+  const bodyW = Math.max(2, Math.min(9, step * 0.62));
+
+  candles.forEach((c, i) => {
+    const x = left + i * step + step / 2;
+    const rising = c.close >= c.open;
+    const color = rising ? '#22c879' : '#ff6472';
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, y(c.high));
+    ctx.lineTo(x, y(c.low));
+    ctx.stroke();
+
+    const openY = y(c.open), closeY = y(c.close);
+    const bodyY = Math.min(openY, closeY);
+    const bodyH = Math.max(1.5, Math.abs(closeY - openY));
+    ctx.fillRect(x - bodyW/2, bodyY, bodyW, bodyH);
+  });
+
+  const last = candles[candles.length - 1];
+  ctx.fillStyle = '#f4bd45';
+  ctx.textAlign = 'right';
+  ctx.fillText('آخر إغلاق: ' + last.close.toLocaleString('en-US', {maximumFractionDigits: 6}), width-right, height-5);
+}
+
+async function loadChart(symbol) {
+  const select = document.querySelector('.timeframe[data-symbol="' + symbol + '"]');
+  const interval = select.value;
+  const meta = document.getElementById('meta-' + symbol);
+  const canvas = document.getElementById('chart-' + symbol);
+  meta.textContent = 'جارٍ تحميل بيانات Binance...';
+
+  try {
+    const url = 'https://api.binance.com/api/v3/klines?symbol=' +
+      symbol + '&interval=' + interval + '&limit=80';
+    const response = await fetch(url, {cache: 'no-store'});
+    if (!response.ok) throw new Error('تعذر الوصول إلى بيانات Binance');
+    const rows = await response.json();
+    if (!Array.isArray(rows) || !rows.length) throw new Error('لا توجد بيانات متاحة');
+
+    const candles = rows.map(row => ({
+      open: Number(row[1]),
+      high: Number(row[2]),
+      low: Number(row[3]),
+      close: Number(row[4])
+    }));
+
+    drawCandles(canvas, candles);
+    const last = candles[candles.length - 1];
+    meta.textContent = 'Binance • ' + interval +
+      ' • آخر سعر إغلاق: ' + last.close.toLocaleString('en-US', {maximumFractionDigits: 6}) +
+      ' • آخر تحديث: ' + new Date().toLocaleTimeString('ar-MA');
+  } catch (error) {
+    meta.textContent = 'تعذر تحميل المخطط حالياً. تحقق من الاتصال وحاول تغيير الإطار الزمني.';
+    console.error('Chart error:', symbol, error);
+  }
+}
+
+chartSymbols.forEach(symbol => {
+  const select = document.querySelector('.timeframe[data-symbol="' + symbol + '"]');
+  select.addEventListener('change', () => loadChart(symbol));
+  loadChart(symbol);
+});
+
+window.addEventListener('resize', () => {
+  chartSymbols.forEach(symbol => loadChart(symbol));
+});
+
+setInterval(() => {
+  chartSymbols.forEach(symbol => loadChart(symbol));
+}, 60000);
 
 let promptEvent;
 window.addEventListener('beforeinstallprompt', e => {
