@@ -29,9 +29,9 @@ footer{text-align:center;color:var(--muted);padding:28px 5%;border-top:1px solid
 </head>
 <body>
 <header><div class="logo">CRYPTO KYOOBI<small>منصتك الذكية لتحليل العملات الرقمية</small></div><nav><a href="#prices">الأسعار</a><a href="#analysis">التحليل</a><a href="#signals">التوصيات</a><a href="#news">الأخبار</a></nav><button id="install" hidden>تثبيت التطبيق</button></header>
-<div class="ticker"><div>Bitcoin BTC <b id="btcTicker">جارٍ التحميل…</b></div><div>Ethereum ETH <b id="ethTicker">جارٍ التحميل…</b></div><div>Solana SOL <b id="solTicker">جارٍ التحميل…</b></div><span id="updated">الأسعار من CoinGecko</span></div>
+<div class="ticker"><div>Bitcoin BTC <b id="btcTicker">بانتظار البيانات…</b></div><div>Ethereum ETH <b id="ethTicker">بانتظار البيانات…</b></div><div>Solana SOL <b id="solTicker">بانتظار البيانات…</b></div><span id="updated">بانتظار الاتصال بـ Binance...</span></div>
 <section class="hero"><div><h1>افهم السوق… تابع الفرص… وأدر مخاطرك بذكاء</h1><p>تحليل يومي • بيانات أسعار • أخبار وتوعية مالية</p><p style="margin-top:18px"><a class="btn" href="#analysis">اكتشف السوق اليوم</a></p></div><div class="coin-art">₿　◆</div></section>
-<section class="grid" id="prices"><article class="card"><h2>أسعار العملات</h2><div class="row"><span>🟠 البيتكوين BTC</span><b class="price" id="btc">$—</b></div><div class="row"><span>🔷 الإيثيريوم ETH</span><b class="price" id="eth">$—</b></div><div class="row"><span>🟣 سولانا SOL</span><b class="price" id="sol">$—</b></div><p class="muted" id="priceNote">يتم جلب الأسعار من واجهة CoinGecko العامة وقد يتأخر التحديث أو يتعذر حسب حدود الخدمة.</p></article>
+<section class="grid" id="prices"><article class="card"><h2>أسعار العملات</h2><div class="row"><span>🟠 البيتكوين BTC</span><b class="price" id="btc">$—</b></div><div class="row"><span>🔷 الإيثيريوم ETH</span><b class="price" id="eth">$—</b></div><div class="row"><span>🟣 سولانا SOL</span><b class="price" id="sol">$—</b></div><p class="muted" id="priceNote">يتم الاتصال ببث أسعار Binance الفوري لأزواج USDT. الأسعار تتغير مع حركة السوق وقد يتأثر الاتصال بتوفر الخدمة أو الشبكة.</p></article>
 <article class="card" id="analysis"><h2>لمحة عن السوق</h2><p>راقب حركة السعر وحجم التداول قبل اتخاذ أي قرار. لا تعتمد على مؤشر واحد أو حركة قصيرة المدى.</p><div class="chart" aria-label="رسم زخرفي توضيحي"><div class="bar" style="height:35%"></div><div class="bar" style="height:48%"></div><div class="bar" style="height:40%"></div><div class="bar" style="height:62%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:78%"></div><div class="bar" style="height:68%"></div><div class="bar" style="height:92%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:100%"></div></div><p class="muted">هذا الرسم توضيحي وليس مخططاً حياً. يمكن ربط مخطط TradingView في مرحلة التطوير التالية.</p></article>
 <article class="card" id="signals"><h2>التوصيات الصباحية</h2><div class="notice">نموذج تعليمي فقط — لا توجد حالياً توصية تداول حقيقية أو إشارة دخول مؤكدة.</div><div class="row"><b>BTC / USD</b><span class="tag">انتظر تأكيد الاتجاه</span></div><div class="row"><b>ETH / USD</b><span class="tag">راقب مستويات الدعم</span></div><p class="muted">ينبغي أن تتضمن أي توصية منشورة تاريخها، مصدر البيانات، نقطة الدخول، وقف الخسارة، الأهداف، وحجم المخاطرة، مع توضيح أنها ليست ضماناً للربح.</p></article>
 <article class="card" id="news"><h2>أخبار الأسواق</h2><div class="news"><b>تابع قرارات البنوك المركزية والتضخم</b><p class="muted">الأخبار الاقتصادية قد تؤثر في تقلبات الأصول الرقمية.</p></div><div class="news"><b>راقب تحديثات شبكات العملات</b><p class="muted">التطورات التقنية والتنظيمية قد تؤثر على السوق.</p></div><p class="muted">هذه عناوين توعوية تجريبية وليست أخباراً مباشرة. يلزم ربط مصدر أخبار موثوق قبل الإطلاق العام.</p></article>
@@ -39,8 +39,97 @@ footer{text-align:center;color:var(--muted);padding:28px 5%;border-top:1px solid
 <article class="card"><h2>Crypto Kyoobi على هاتفك</h2><p>يمكن تثبيت الموقع كتطبيق PWA من المتصفح المتوافق بعد نشره عبر HTTPS.</p><button onclick="alert('بعد النشر افتح قائمة المتصفح واختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق.')">طريقة التثبيت</button></article></section>
 <footer>Crypto Kyoobi © 2026 — محتوى تعليمي وإخباري، وليس نصيحة استثمارية. العملات الرقمية عالية المخاطر.</footer>
 <script>
-async function loadPrices(){try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true');if(!r.ok)throw Error('API');const d=await r.json();function show(id,ticker,obj){let p=d[obj].usd,c=d[obj].usd_24h_change;document.getElementById(id).textContent='$'+p.toLocaleString('en-US',{maximumFractionDigits:2});document.getElementById(ticker).textContent=(c>=0?'▲ ':'▼ ')+c.toFixed(2)+'%';document.getElementById(ticker).className=c>=0?'up':''}show('btc','btcTicker','bitcoin');show('eth','ethTicker','ethereum');show('sol','solTicker','solana');document.getElementById('updated').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-MA')}catch(e){document.getElementById('priceNote').textContent='تعذر جلب الأسعار حالياً؛ تحقق من اتصال الإنترنت أو حدود API.'}}loadPrices();setInterval(loadPrices,60000);
-let promptEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;document.getElementById('install').hidden=false});document.getElementById('install').addEventListener('click',async()=>{if(promptEvent){promptEvent.prompt();promptEvent=null}else alert('استخدم قائمة المتصفح ثم اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.')});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+const streams = 'btcusdt@ticker/ethusdt@ticker/solusdt@ticker';
+const wsUrl = 'wss://stream.binance.com:9443/stream?streams=' + streams;
+
+const coins = {
+  BTCUSDT: { price: 'btc', ticker: 'btcTicker' },
+  ETHUSDT: { price: 'eth', ticker: 'ethTicker' },
+  SOLUSDT: { price: 'sol', ticker: 'solTicker' }
+};
+
+let socket;
+let reconnectTimer;
+
+function connectBinance() {
+  clearTimeout(reconnectTimer);
+  document.getElementById('updated').textContent = 'جارٍ الاتصال بـ Binance...';
+
+  try {
+    socket = new WebSocket(wsUrl);
+  } catch (error) {
+    scheduleReconnect();
+    return;
+  }
+
+  socket.onopen = () => {
+    document.getElementById('updated').textContent = 'متصل بـ Binance • بانتظار بيانات السوق';
+    document.getElementById('priceNote').textContent =
+      'الأسعار من سوق Binance الفوري مقابل USDT، وتتحدث تلقائياً مع ورود بيانات السوق.';
+  };
+
+  socket.onmessage = (event) => {
+    try {
+      const message = JSON.parse(event.data);
+      const data = message.data;
+      const coin = coins[data.s];
+      if (!coin) return;
+
+      const price = Number(data.c);
+      const change = Number(data.P);
+
+      document.getElementById(coin.price).textContent =
+        '$' + price.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 8
+        });
+
+      const ticker = document.getElementById(coin.ticker);
+      ticker.textContent = (change >= 0 ? '▲ ' : '▼ ') + change.toFixed(2) + '%';
+      ticker.style.color = change >= 0 ? 'var(--green)' : 'var(--red)';
+
+      document.getElementById('updated').textContent =
+        'Binance • آخر تحديث: ' + new Date(data.E).toLocaleTimeString('ar-MA');
+    } catch (error) {
+      console.error('تعذر قراءة بيانات السوق:', error);
+    }
+  };
+
+  socket.onerror = () => {
+    if (socket && socket.readyState === WebSocket.OPEN) socket.close();
+  };
+
+  socket.onclose = scheduleReconnect;
+}
+
+function scheduleReconnect() {
+  document.getElementById('updated').textContent =
+    'انقطع الاتصال • جارٍ إعادة المحاولة...';
+  clearTimeout(reconnectTimer);
+  reconnectTimer = setTimeout(connectBinance, 5000);
+}
+
+connectBinance();
+
+let promptEvent;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  promptEvent = e;
+  document.getElementById('install').hidden = false;
+});
+
+document.getElementById('install').addEventListener('click', async () => {
+  if (promptEvent) {
+    promptEvent.prompt();
+    promptEvent = null;
+  } else {
+    alert('استخدم قائمة المتصفح ثم اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.');
+  }
+});
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
 </script>
-</body></html>
+</body>
+</html>
